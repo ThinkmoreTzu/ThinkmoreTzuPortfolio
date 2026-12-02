@@ -1,118 +1,811 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COMM5780M | Workshop Journal</title>
-<link rel="stylesheet" href="basic.css">
-<style>
-:root{--blue:#1687c9;--navy:#20364d;--green:#16866b;--paper:#fbfcff;--line:#e3eaf1;--muted:#64748b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--navy);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
-header,main,footer{width:min(900px,calc(100% - 40px));margin:0 auto}
-header{padding:42px 0 24px}
-nav{margin-bottom:28px;font-size:.92rem}
-nav a{color:var(--blue);text-decoration:none}
-.eyebrow{color:var(--green);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-h1{margin:8px 0;font-size:clamp(2rem,5vw,3rem);line-height:1.15}
-.intro{max-width:650px;color:var(--muted)}
-main{padding:10px 0 60px}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
-summary{cursor:pointer;list-style:none;padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--blue);font-size:1.5rem;font-weight:400}
-details[open] summary:after{content:"−"}
-.week-content{padding:0 22px 24px;border-top:1px solid var(--line)}
-h2{margin:22px 0 8px;font-size:1.12rem}
-p{margin:8px 0}
-.reflection{background:#f1f8fd;border-left:4px solid var(--blue);padding:14px 17px;border-radius:0 8px 8px 0}
-.cn{color:var(--muted);font-size:.94rem}
-.evidence{border:1px dashed #b8c9d8;border-radius:8px;padding:16px;color:var(--muted);background:#fcfdff}
-footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);font-size:.85rem}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMM5780M | Workshop Journal</title>
+    <link rel="stylesheet" href="basic.css">
+    <style>
+        :root {
+            --blue: #1687c9;
+            --navy: #20364d;
+            --green: #16866b;
+            --paper: #fbfcff;
+            --line: #e3eaf1;
+            --muted: #64748b;
+
+            /* TWICE Official Member Colours (for weekly reflection themes) */
+            --nayeon: #49c0ec;
+            /* Sky Blue */
+            --jeongyeon: #a3cc54;
+            /* Yellow-Green */
+            --momo: #ff8da1;
+            /* Pink */
+            --sana: #9b6bc2;
+            /* Purple */
+            --jihyo: #f59e0b;
+            /* Apricot */
+            --mina: #38b2ac;
+            /* Mint */
+            --dahyun: #94a3b8;
+            /* White / Silver */
+            --chaeyoung: #e63946;
+            /* Red */
+            --tzuyu: #1687c9;
+            /* Blue (Default Week 2) */
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--navy);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.65
+        }
+
+        header,
+        main,
+        footer {
+            width: min(900px, calc(100% - 40px));
+            margin: 0 auto
+        }
+
+        header {
+            padding: 42px 0 24px
+        }
+
+        nav {
+            margin-bottom: 28px;
+            font-size: .92rem
+        }
+
+        nav a {
+            color: var(--blue);
+            text-decoration: none
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        h1 {
+            margin: 8px 0;
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.15
+        }
+
+        .intro {
+            max-width: 650px;
+            color: var(--muted)
+        }
+
+        main {
+            padding: 10px 0 60px
+        }
+
+        details {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin: 14px 0;
+            overflow: hidden
+        }
+
+        summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 19px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-weight: 700
+        }
+
+        summary::-webkit-details-marker {
+            display: none
+        }
+
+        summary:after {
+            content: "+";
+            color: var(--blue);
+            font-size: 1.5rem;
+            font-weight: 400
+        }
+
+        details[open] summary:after {
+            content: "−"
+        }
+
+        .week-content {
+            padding: 0 22px 24px;
+            border-top: 1px solid var(--line)
+        }
+
+        h2 {
+            margin: 22px 0 8px;
+            font-size: 1.12rem
+        }
+
+        p {
+            margin: 8px 0
+        }
+
+        /* Reflection Callout Boxes & TWICE Member Theme Variants */
+        .reflection {
+            background: #f1f8fd;
+            border-left: 4px solid var(--tzuyu);
+            padding: 14px 17px;
+            border-radius: 0 8px 8px 0
+        }
+
+        .reflection.nayeon {
+            background: #eef9fe;
+            border-left-color: var(--nayeon)
+        }
+
+        .reflection.jeongyeon {
+            background: #f5faeb;
+            border-left-color: var(--jeongyeon)
+        }
+
+        .reflection.momo {
+            background: #fff1f4;
+            border-left-color: var(--momo)
+        }
+
+        .reflection.sana {
+            background: #f6f1fb;
+            border-left-color: var(--sana)
+        }
+
+        .reflection.jihyo {
+            background: #fff8eb;
+            border-left-color: var(--jihyo)
+        }
+
+        .reflection.mina {
+            background: #eefaf8;
+            border-left-color: var(--mina)
+        }
+
+        .reflection.dahyun {
+            background: #f8fafc;
+            border-left-color: var(--dahyun)
+        }
+
+        .reflection.chaeyoung {
+            background: #fef2f2;
+            border-left-color: var(--chaeyoung)
+        }
+
+        .reflection.tzuyu {
+            background: #f1f8fd;
+            border-left-color: var(--tzuyu)
+        }
+
+        .cn {
+            color: var(--muted);
+            font-size: .94rem
+        }
+
+        /* Evidence Gallery Layout */
+        .evidence {
+            border: 1px dashed #b8c9d8;
+            border-radius: 8px;
+            padding: 16px;
+            color: var(--muted);
+            background: #fcfdff
+        }
+
+        .evidence-figure {
+            margin: 0
+        }
+
+        .evidence-figure img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            display: block;
+            background: #fff
+        }
+
+        .evidence-figure figcaption {
+            margin-top: 8px;
+            font-size: .86rem;
+            line-height: 1.45;
+            color: var(--muted)
+        }
+
+        /* 3-Image Grid Layout (Top: 2 columns for Meta archives, Bottom: Full-width for Excel matrix) */
+        .evidence-grid-top {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 16px;
+            align-items: start;
+            margin-bottom: 18px;
+        }
+
+        .scroll-preview {
+            max-height: 310px;
+            overflow-y: auto;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .scroll-preview img {
+            border: none;
+            border-radius: 0;
+        }
+
+        .evidence-full {
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+        }
+
+        @media (max-width:680px) {
+            .evidence-grid-top {
+                grid-template-columns: 1fr
+            }
+
+            .scroll-preview {
+                max-height: 360px
+            }
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 20px 0 35px;
+            color: var(--muted);
+            font-size: .85rem
+        }
+
+        /* Weeks 6–7: accessible matrix and readable chart evidence */
+        .matrix-scroll {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .observed-matrix {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: .78rem;
+            color: var(--navy);
+        }
+
+        .observed-matrix th,
+        .observed-matrix td {
+            padding: 8px 10px;
+            text-align: center;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .observed-matrix thead th {
+            background: #f6f1fb;
+            font-weight: 700;
+        }
+
+        .observed-matrix tbody th {
+            white-space: nowrap;
+            background: #fbfcff;
+        }
+
+        .week67-chart {
+            max-width: 100%;
+        }
+
+        .week67-chart img {
+            max-height: none;
+            object-fit: contain;
+        }
+
+        /* Full-width Excel screenshot */
+        .week67-matrix {
+            width: 100%;
+            max-width: none;
+        }
+
+        .week67-matrix img {
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+        }
+    </style>
 </head>
+
 <body>
-<header>
-<nav><a href="index.html">← Back to Home</a></nav>
-<div class="eyebrow">University of Leeds · Digital Practice</div>
-<h1>COMM5780M Workshop Journal</h1>
-<p class="intro">A record of my workshop activities, practical work and reflections throughout the module.</p>
-</header>
+    <header>
+        <nav><a href="index.html">← Back to Home</a></nav>
+        <div class="eyebrow">University of Leeds · Digital Practice</div>
+        <h1>COMM5780M Workshop Journal</h1>
+        <p class="intro">A record of my workshop activities, practical work and reflections throughout the module.</p>
+    </header>
 
-<main>
+    <main>
+        <details name="workshops">
+            <summary>Week 2 — Creating and Hosting a Website</summary>
+            <div class="week-content">
+                <h2>My work</h2>
+                <p>I refreshed my understanding of HTML and CSS, created and edited my portfolio website, and used
+                    GitHub to upload and publish the website. I also became familiar with CampusPress and its purpose.
+                </p>
+                <h2>Reflection</h2>
+                <div class="reflection nayeon">
+                    <p>As a Digital Media Technology undergraduate, I had learned some HTML before, but I had forgotten
+                        most of it. This workshop gave me an opportunity to review the basics and bring back some of
+                        that knowledge. I also found it challenging to design the layout and make the website look the
+                        way I wanted.</p>
+                    <p>Publishing my own website for the first time felt quite special. It was interesting to see
+                        something I had learned and created become connected to the real world.</p>
+                </div>
+                <h2>Workshop evidence</h2>
+                <div class="evidence">
+                    <figure class="evidence-figure">
+                        <img src="images/github-upload.png" alt="GitHub website upload screenshot">
+                        <figcaption>Uploading my portfolio website to GitHub.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </details>
+
+
+
+        <details name="workshops">
+            <summary>Week 3 — Web Scraping</summary>
+
+            <div class="week-content">
+
+                <h2>My work</h2>
+                <p>
+                    In this workshop, I used the WebScraper.io Chrome extension
+                    to collect Russell Westbrook's NBA statistics from
+                    Basketball-Reference. I extracted his season-by-season
+                    statistics, including points, rebounds, assists and
+                    shooting percentages, and organised the data into a table.
+                </p>
+
+                <h2>My reflection</h2>
+                <div class="reflection jeongyeon">
+                    <p>
+                        At first, I found the tool a bit confusing because I was
+                        unfamiliar with some of the technical terms. It took me
+                        some time to work out how to use it. However, I enjoyed
+                        working with basketball data, especially as Westbrook
+                        is my favourite player. I also felt a little bit sense of achievement
+                        when I successfully collected the data.
+                    </p>
+
+                    <p>
+                        This workshop helped me realise that I could collect
+                        data from websites without writing Python code.
+                        However, I still need more practice to understand
+                        how web scraping can be used in research.
+                    </p>
+                </div>
+
+                <h2>Workshop evidence</h2>
+
+                <div class="evidence">
+
+                    <figure class="evidence-figure" style="margin-bottom: 16px;">
+                        <img src="images/web-scraping.png" alt="Using WebScraper.io to select Westbrook's statistics">
+                        <figcaption>
+                            Figure 1. Selecting the statistics table
+                            using the WebScraper.io Chrome extension.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="evidence-figure">
+                        <img src="images/westbrook-data.png"
+                            alt="Russell Westbrook's season-by-season statistics dataset">
+                        <figcaption>
+                            Figure 2. The dataset collected from
+                            Basketball-Reference.
+                        </figcaption>
+                    </figure>
+
+                </div>
+
+            </div>
+        </details>
+
+
+        <details name="workshops">
+            <summary>Week 4–5 — Data Collection and Visualisation</summary>
+
+            <div class="week-content">
+
+                <h2>My work</h2>
+                <p>
+                    For this group project, we explored the question:
+                    "How do Chinese overseas students use generative AI tools
+                    to support their everyday learning?"
+                </p>
+
+                <p>
+                    We divided the data collection work between group members,
+                    with each person focusing on a different social media platform.
+                    Together, we collected 50 posts and organised the information
+                    into a shared spreadsheet. We also developed coding rules
+                    to classify AI tools, learning purposes and attitudes.
+                    Using this dataset, we explored patterns in AI use through
+                    data visualisation.
+                </p>
+
+                <h2>My reflection</h2>
+                <div class="reflection momo">
+
+                    <p>
+                        At first, our group did not communicate much, and everyone
+                        was trying to understand the task individually. This made
+                        our progress quite slow. However, once we started sharing
+                        ideas and dividing up the work, everything became much
+                        more efficient. This experience showed me how important
+                        effective communication and teamwork are.
+                    </p>
+
+                    <p>
+                        Organising the posts into numerical categories made
+                        the data easier to compare and visualise. However,
+                        our sample was limited, and we could not always confirm
+                        whether the posts represented Chinese overseas students.
+                    </p>
+                </div>
+
+                <h2>Workshop evidence</h2>
+
+                <div class="evidence">
+
+                    <figure class="evidence-figure excel-screenshot" style="margin-bottom: 16px;">
+                        <img src="images/week4-dataset.png" alt="Original Excel dataset collected by our group">
+                        <figcaption>
+                            Figure 1. Our group dataset containing
+                            information collected from social media platforms.
+                        </figcaption>
+                    </figure>
+
+                    <figure class="evidence-figure analysis-dashboard">
+                        <img src="images/week5-learning-purposes.png"
+                            alt="Data visualisation dashboard analysing generative AI use">
+                        <figcaption>
+                            Figure 2. Data visualisation of our collected
+                            posts, showing patterns in generative AI use
+                            and the limitations of our dataset.
+                        </figcaption>
+                    </figure>
+
+                </div>
+
+            </div>
+        </details>
+
+
+
+        <details name="workshops" open="">
+            <summary>Week 6–7 — Identity and Representation</summary>
+            <div class="week-content">
+                <h2>My work</h2>
+                <p>
+                    Across these two workshops, I explored how social media platforms build our
+                    <em>algorithmic identity</em>. First, I exercised my
+                    UK GDPR rights to download my personal data archives from Instagram and
+                    Threads, inspecting my activity logs and Meta's ad topic profiles.
+                </p>
+                <p>Then, I used David Sumpter's matrix to practise manual categorisation of social media posts in Excel,
+                    using 13 predefined categories. In Week 7, I reflected on the limitations of this method. For the
+                    visualisation exercise, I used the complete 32-case practice matrix, with 15 coded entries per case.
+                    It combines seven observed cases with 25 simulated cases, so the charts illustrate the method rather
+                    than represent an empirical sample of 32 friends.</p>
+                <h2>Key findings</h2>
+                <ul>
+                    <li>Lifestyle was the largest category in the practice matrix, with 185 of 480 coded entries
+                        (38.5%).</li>
+                    <li>Music/Sport/Film was the second-largest category (56 entries), followed by Friends (46 entries).
+                    </li>
+                    <li>Lifestyle exceeded Friends in 28 of the 32 cases. These patterns describe the practice matrix
+                        only and cannot establish the real interests or identities of the people represented.</li>
+                </ul>
+                <h2>My reflection</h2>
+                <div class="reflection sana">
+                    <p>
+                        Looking through my downloaded Meta files was really eye-opening. The files were huge, and even
+                        though the ad tags—like basketball, Taiwanese political news, and UK bank ads—only showed a tiny
+                        fraction of my data, they were surprisingly accurate. Even though Curry isn't actually my
+                        favourite player, the algorithm still got my general interests right. It made me realise how
+                        platforms track these small details mainly for commercial purposes and to keep me scrolling,
+                        which may help explain why I often see recommendations on those topics.
+                    </p>
+                    <p>
+                        However, trying to be an "algorithm" myself during the manual scraping task showed me the limits
+                        of this process. Forcing a post into just <em>one</em> single category was really difficult
+                        because many posts easily fit two or three labels at the same time, while some didn't fit any at
+                        all. In the end, I feel that while these grids can reflect my friends' habits to a certain
+                        extent, they are still not very accurate. Even when two people fall under the exact same label
+                        like <em>Lifestyle</em>, their actual lives and personalities are completely different.
+                    </p>
+                    <p>
+                        I think there can be a big difference between people's online and offline identities.
+                        On Instagram or WeChat Moments, people often choose what they want others to see, including
+                        the image of themselves and the interests they want to share. This can reflect their everyday
+                        lives, but it can also be quite different. Some people may even express a side of themselves
+                        online that they normally hide in real life. Looking at only their 15 most recent posts is
+                        therefore far from enough to understand their identity. For example, someone who mainly posts
+                        travel photos may have many other interests, and travelling may not even be their favourite
+                        activity.
+                    </p>
+                    <p>
+                        If I were to repeat this exercise, I would introduce broader categories with more detailed
+                        subcategories and allow a post to belong to multiple categories with different weights. I would
+                        also collect data across different social media platforms and speak directly with my friends.
+                        This could help me understand the context behind their posts rather than relying entirely on
+                        numbers and labels to interpret their identities.
+                    </p>
+                </div>
+                <h2>Workshop evidence</h2>
+                <div class="evidence">
+                    <div class="evidence-grid-top">
+                        <figure class="evidence-figure">
+                            <img alt="Downloaded Instagram and Threads personal data archive folders"
+                                src="images/meta-data-folders.png" />
+                            <figcaption>
+                                Figure 1. Personal data archives downloaded from Meta for both Instagram and Threads
+                                under UK GDPR.
+                            </figcaption>
+                        </figure>
+                        <figure class="evidence-figure">
+                            <div class="scroll-preview">
+                                <img alt="Log of targeted advertisements viewed on Instagram"
+                                    src="images/meta-ads-viewed.png" />
+                            </div>
+                            <figcaption>
+                                Figure 2. Log of targeted advertisements recorded in my Meta archive (scroll inside box
+                                to view full log).
+                            </figcaption>
+                        </figure>
+                    </div>
+                    <div class="evidence-full">
+                        <figure class="evidence-figure week67-matrix"><img
+                                alt="Anonymised Excel practice matrix with 32 cases and 13 post categories"
+                                  src="images/excel.png"
+                                <figcaption>Figure 3. My complete Sumpter’s Matrix practice spreadsheet in Excel: 32 cases
+                                and 13 categories (seven observed cases and 25 simulated cases). Friend IDs removed for
+                                privacy.</figcaption>
+                        </figure>
+                    </div>
+                    <div class="evidence-full" style="margin-top: 18px;">
+                        <figure class="evidence-figure week67-chart">
+                            <img alt="Bar chart of all 480 coded entries in the practice matrix"
+                               src="images/week6-7-distribution-full.png"
+                            <figcaption>Figure 4. Distribution of coded entries across all 13 categories in the complete
+                                practice matrix.</figcaption>
+                        </figure>
+                        <figure class="evidence-figure week67-chart" style="margin-top: 18px;">
+                            <img alt="Grouped bar charts comparing Lifestyle and Friends for all 32 practice cases"
+                               src="images/week6-7-grouped-comparison-full.png"
+                            <figcaption>Figure 5. Lifestyle and Friends category comparison for all 32 practice cases,
+                                displayed in two panels for readability.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+
+
 <details name="workshops">
-<summary>Week 2 — Creating and Hosting a Website</summary>
-<div class="week-content">
-<h2>My work</h2>
-<p>I refreshed my understanding of HTML and CSS, created and edited my portfolio website, and used GitHub to upload and publish the website. I also became familiar with CampusPress and its purpose.</p>
-<h2>Reflection</h2>
-<div class="reflection">
-<p>As a Digital Media Technology undergraduate, I had learned some HTML before, but I had forgotten most of it. This workshop gave me an opportunity to review the basics and bring back some of that knowledge. I also found it challenging to design the layout and make the website look the way I wanted.</p>
-<p>Publishing my own website for the first time felt quite special. It was interesting to see something I had learned and created become connected to the real world.</p>
-</div>
-<h2>Workshop evidence</h2>
-<div class="evidence">
-    <figure class="evidence-figure">
-        <img src="images/github-upload.png" alt="GitHub website upload screenshot">
-        <figcaption>Uploading my portfolio website to GitHub.</figcaption>
-    </figure>
-</div></div>
-</details>
-
-
-
-<details name="workshops">
-    <summary>Week 3 — Web Scraping</summary>
+    <summary>Week 8 — Digital Ecologies in Practice</summary>
 
     <div class="week-content">
 
         <h2>My work</h2>
+
         <p>
-            In this workshop, I used the WebScraper.io Chrome extension
-            to collect Russell Westbrook's NBA statistics from
-            Basketball-Reference. I extracted his season-by-season
-            statistics, including points, rebounds, assists and
-            shooting percentages, and organised the data into a table.
+            In this workshop, we explored different senses using
+            everyday foods such as grapes, oranges and biscuits.
+            We also walked around the Roger Stevens Building and
+            its surrounding environment, paying attention to
+            sensory experiences beyond sight.
+        </p>
+
+        <p>
+            After the workshop, I created a smell map based on
+            four areas: the outdoor pond, café, staircase and
+            corridor. I used simple illustrations, colours,
+            arrows and symbols to represent different sensory
+            experiences, including the damp outdoor air on a
+            rainy day and the rich aroma of coffee beans in
+            the café.
         </p>
 
         <h2>My reflection</h2>
-        <p>
-            At first, I found the tool a bit confusing because I was
-            unfamiliar with some of the technical terms. It took me
-            some time to work out how to use it. However, I enjoyed
-            working with basketball data, especially as Westbrook
-            is my favourite player. I also felt a little bit sense of achievement
-            when I successfully collected the data.
-        </p>
 
-        <p>
-            This workshop helped me realise that I could collect
-            data from websites without writing Python code.
-            However, I still need more practice to understand
-            how web scraping can be used in research.
-        </p>
+        <div class="reflection jihyo">
+
+            <p>
+                To be honest, I was quite confused during this
+                workshop because I did not really understand
+                how these activities were related to digital media.
+            </p>
+
+            <p>
+                After reflecting on the experience, I began to
+                realise how much we rely on sight in our everyday
+                lives, often overlooking other senses such as
+                smell and touch. A traditional map can tell us
+                where something is, but it cannot fully communicate
+                how we experience that place.
+            </p>
+
+            <p>
+                This made me think about how digital media could
+                combine sound, images and interactive elements
+                to communicate sensory experiences. Although I
+                still find some aspects of this topic quite
+                abstract, I now have a better understanding of
+                why sensory mapping can be relevant to digital media.
+            </p>
+
+        </div>
 
         <h2>Workshop evidence</h2>
 
         <div class="evidence">
 
-            <figure class="evidence-figure">
-                <img src="images/web-scraping.png"
-                     alt="Using WebScraper.io to select Westbrook's statistics">
+            <figure class="evidence-figure"
+                    style="max-width: 380px; margin: 0 auto 24px;">
+
+                <img src="images/6CC1BD3A-0603-4791-8C64-C190DC96E35D_1_105_c.jpeg"
+                     alt="Food samples used in the sensory activation activity"
+                     loading="lazy">
+
                 <figcaption>
-                    Figure 1. Selecting the statistics table
-                    using the WebScraper.io Chrome extension.
+                    Figure 1. Exploring different senses through
+                    everyday foods during the workshop.
                 </figcaption>
+
             </figure>
 
-            <figure class="evidence-figure">
-                <img src="images/westbrook-data.png"
-                     alt="Russell Westbrook's season-by-season statistics dataset">
+            <div class="evidence-full">
+
+                <figure class="evidence-figure">
+
+                    <img src="images/week8-smell-map.jpg"
+                         alt="Hand-drawn smell map of the Roger Stevens Building"
+                         style="max-height: none;"
+                         loading="lazy">
+
+                    <figcaption>
+                        Figure 2. My hand-drawn smell map of the
+                        Roger Stevens Building, developed after
+                        the workshop to illustrate sensory
+                        experiences across four different spaces.
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</details>
+
+
+
+<details name="workshops">
+    <summary>Week 9 — Plant Switching</summary>
+
+    <div class="week-content">
+
+        <h2>My work</h2>
+
+        <p>
+            In this workshop, I worked with my group to create
+            a simple circuit using a battery, an LED, crocodile
+            clips, aluminium foil and a plant. With guidance
+            from the tutor and my group members, we successfully
+            lit up the LED. However, connecting the clips to
+            the leaves alone did not light up the LED, while
+            direct contact between the pieces of aluminium
+            foil worked.
+        </p>
+
+        <p>
+            I also designed and sketched a conceptual
+            pollination switch. The idea was that a light
+            would turn on when a flower was ready for
+            pollination, potentially attracting bees to carry
+            pollen between two plants. Rather than serving
+            human needs, this design imagines how technology
+            could support interactions between plants and insects.
+        </p>
+
+        <h2>My reflection</h2>
+
+        <div class="reflection mina">
+
+            <p>
+                Similar to Week 8, I was quite confused about
+                the purpose of this workshop and its connection
+                to digital media. During the experiment, I
+                wondered what role the plant actually played
+                in the circuit, as the LED seemed to light up
+                only when the pieces of aluminium foil touched
+                each other.
+            </p>
+
+            <p>
+                The discussion about knowing and being also
+                reminded me of my own travel experiences.
+                When I travel, I sometimes spend more time
+                taking photos and searching for information
+                than actually enjoying the place. I focus more
+                on knowing about the place than experiencing it.
+            </p>
+
+            <p>
+                I think technology can help us understand
+                the world better, but it can also distract us
+                from our immediate experiences. It can
+                strengthen our connection with nature, yet
+                it may also become a barrier between us and
+                the natural environment.
+            </p>
+
+        </div>
+
+        <h2>Workshop evidence</h2>
+
+        <div class="evidence">
+
+            <figure class="evidence-figure"
+                    style="margin-bottom: 24px;">
+
+                <img src="images/3946B7FE-50FD-4342-8C10-345B6ACDFD83_1_105_c.jpeg"
+                     alt="Testing a simple electrical circuit with plant leaves"
+                     loading="lazy">
+
                 <figcaption>
-                    Figure 2. The dataset collected from
-                    Basketball-Reference.
+                    Figure 1. Testing a simple circuit with
+                    plant leaves and crocodile clips during
+                    the outdoor group activity.
                 </figcaption>
+
             </figure>
+
+            <div class="evidence-full">
+
+                <figure class="evidence-figure">
+
+                    <img src="images/switch.png"
+                         alt="Hand-drawn conceptual pollination switch involving two plants and a bee"
+                         loading="lazy">
+
+                    <figcaption>
+                        Figure 2. My conceptual pollination
+                        switch, imagining how technology
+                        might support interactions between
+                        plants and pollinating insects.
+                    </figcaption>
+
+                </figure>
+
+            </div>
 
         </div>
 
@@ -120,103 +813,15 @@ footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);f
 </details>
 
 
-<details name="workshops">
-    <summary>Week 4–5 — Data Collection and Visualisation</summary>
-
-    <div class="week-content">
-
-        <h2>My work</h2>
-        <p>
-            For this group project, we explored the question:
-            "How do Chinese overseas students use generative AI tools
-            to support their everyday learning?"
-        </p>
-
-        <p>
-            We divided the data collection work between group members,
-            with each person focusing on a different social media platform.
-            Together, we collected 50 posts and organised the information
-            into a shared spreadsheet. We also developed coding rules
-            to classify AI tools, learning purposes and attitudes.
-            Using this dataset, we explored patterns in AI use through
-            data visualisation.
-        </p>
-
-        <h2>My reflection</h2>
-        <p>
-            At first, our group did not communicate much, and everyone
-            was trying to understand the task individually. This made
-            our progress quite slow. However, once we started sharing
-            ideas and dividing up the work, everything became much
-            more efficient. This experience showed me how important
-            effective communication and teamwork are.
-        </p>
-
-        <p>
-            Organising the posts into numerical categories made
-            the data easier to compare and visualise. However,
-            our sample was limited, and we could not always confirm
-            whether the posts represented Chinese overseas students.
-        </p>
-
-        <h2>Workshop evidence</h2>
-
-        <div class="evidence">
-
-            <figure class="evidence-figure excel-screenshot">
-                <img src="images/week4-dataset.png"
-                     alt="Original Excel dataset collected by our group">
-                <figcaption>
-                    Figure 1. Our group dataset containing
-                    information collected from social media platforms.
-                </figcaption>
-            </figure>
-
-            <figure class="evidence-figure analysis-dashboard">
-                <img src="images/week5-learning-purposes.png"
-                     alt="Data visualisation dashboard analysing generative AI use">
-                <figcaption>
-                    Figure 2. Data visualisation of our collected
-                    posts, showing patterns in generative AI use
-                    and the limitations of our dataset.
-                </figcaption>
-            </figure>
-
-        </div>
-
-    </div>
-</details>
 
 
 
-<details name="workshops">
-    <summary>Week 6 — Identity, Algorithmic Identity and Data</summary>
 
-    <div class="week-content">
 
-        <h2>My work</h2>
-        <p>
-            In this workshop, I explored how social media platforms
-            collect information about their users. I chose Instagram
-            and went to Meta's Accounts Centre to request a copy
-            of my personal data.
-        </p>
 
-        <p>
-            I have submitted the data export request, but the file
-            is still being prepared. I will continue exploring
-            the information once it becomes available.
-        </p>
 
-        <h2>My reflection</h2>
-        <p>
-            This process made me realise that...
-        </p>
-
-    </div>
-</details>
-
-</main>
-<footer>Jenson Kung · COMM5780M Digital Practice</footer>
+    </main>
+    <footer>Jenson Kung · COMM5780M Digital Practice</footer>
 </body>
+
 </html>
